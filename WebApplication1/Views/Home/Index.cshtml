@@ -1,0 +1,42 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<section class="hero">
+    <div class="container">
+        <span class="hero-tag"><i class="bi bi-shield-check"></i> Trusted care, every day</span>
+        <h1>Book your visit with<br /><span>the right doctor</span></h1>
+        <p>Choose from our specialists and reserve your appointment in less than a minute.</p>
+    </div>
+</section>
+
+<div class="container action-cards">
+    <div class="row g-4">
+        <div class="col-md-6">
+            <a asp-controller="Doctor" asp-action="Index" class="action-card">
+                <div class="action-icon"><img src="~/images/icon.png" alt="" /></div>
+                <div>
+                    <h4>Make Appointment</h4>
+                    <p>Browse our doctors and book a visit</p>
+                </div>
+                <i class="bi bi-arrow-right action-arrow"></i>
+            </a>
+        </div>
+        <div class="col-md-6">
+            <a asp-controller="Doctor" asp-action="Appointments" class="action-card">
+                <div class="action-icon"><img src="~/images/icon2.png" alt="" /></div>
+                <div>
+                    <h4>View Appointments</h4>
+                    <p>See all booked appointments</p>
+                </div>
+                <i class="bi bi-arrow-right action-arrow"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container info-strip">
+    <div><i class="bi bi-calendar-week"></i> Sunday – Thursday</div>
+    <div><i class="bi bi-clock"></i> 9:00 AM – 4:30 PM</div>
+    <div><i class="bi bi-heart-pulse"></i> 6 Specializations</div>
+</div>
