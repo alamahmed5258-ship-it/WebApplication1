@@ -72,32 +72,32 @@ namespace WebApplication1.Controllers
         [HttpPost]
         public IActionResult Create(Appointment appointment)
         {
-            // 1) اسم المريض لازم يتكتب
+        
             if (string.IsNullOrWhiteSpace(appointment.PatientName))
             {
                 ModelState.AddModelError("PatientName", "Please enter the patient name.");
             }
 
-            // 2) لازم يختار وقت
+           
             if (appointment.Time == TimeSpan.Zero)
             {
                 ModelState.Remove("Time");
                 ModelState.AddModelError("Time", "Please choose a time.");
             }
 
-            // 3) التاريخ مينفعش يكون فات
+          
             if (appointment.Date < DateTime.Today)
             {
                 ModelState.AddModelError("Date", "You can't book a date in the past.");
             }
 
-            // 4) Optional 1: من الأحد للخميس بس
+       
             if (appointment.Date.DayOfWeek == DayOfWeek.Friday || appointment.Date.DayOfWeek == DayOfWeek.Saturday)
             {
                 ModelState.AddModelError("Date", "Appointments are available from Sunday to Thursday only.");
             }
 
-            // 5) Optional 3: منع الحجز المكرر
+        
             bool isBooked = _context.Appointments.Any(a =>
                 a.DoctorId == appointment.DoctorId &&
                 a.Date == appointment.Date &&
@@ -108,7 +108,7 @@ namespace WebApplication1.Controllers
                 ModelState.AddModelError("Time", "This time is already booked for this doctor. Please choose another time.");
             }
 
-            // لو فيه أي غلطة: ارجع لنفس الفورم واعرض الأخطاء
+       
             if (!ModelState.IsValid)
             {
                 ViewBag.Doctor = _context.Doctors.Find(appointment.DoctorId);
@@ -116,7 +116,7 @@ namespace WebApplication1.Controllers
                 return View(appointment);
             }
 
-            // كله تمام: احفظ
+           
             _context.Appointments.Add(appointment);
             _context.SaveChanges();
 
@@ -136,8 +136,8 @@ namespace WebApplication1.Controllers
         private List<TimeSpan> GetTimeSlots()
         {
             var slots = new List<TimeSpan>();
-            var time = new TimeSpan(9, 0, 0);   // 9:00
-            var end = new TimeSpan(16, 30, 0);  // 4:30 PM
+            var time = new TimeSpan(9, 0, 0);   
+            var end = new TimeSpan(16, 30, 0);  
 
             while (time <= end)
             {
